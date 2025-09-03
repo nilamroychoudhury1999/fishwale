@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fishwaale - Fresh Fish Market</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f8ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(to right, #006994, #0099cc);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: #ffd700;
+        }
+        
+        .hero {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 800 400"><rect fill="%23006994" width="800" height="400"/><path fill="%230078aa" d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,261.3C672,256,768,224,864,224C960,224,1056,256,1152,245.3C1248,235,1344,181,1392,154.7L1440,128L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 2rem 0;
+            color: #006994;
+            font-size: 2.2rem;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 1rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-image {
+            height: 200px;
+            background-color: #006994;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+            color: #006994;
+        }
+        
+        .product-info p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: #ff6b6b;
+            font-size: 1.2rem;
+        }
+        
+        .about {
+            background: white;
+            padding: 3rem 1rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            height: 300px;
+            background-color: #006994;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+        }
+        
+        .founder-section {
+            background: linear-gradient(to right, #006994, #0099cc);
+            color: white;
+            padding: 3rem 1rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+        
+        .founder-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .founder-info {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .founder-image {
+            flex: 1;
+            min-width: 250px;
+            height: 300px;
+            background-color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #006994;
+            font-size: 8rem;
+        }
+        
+        .founder-quote {
+            font-style: italic;
+            margin: 1rem 0;
+            padding: 1rem;
+            border-left: 4px solid #ff6b6b;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .contact {
+            background: white;
+            padding: 3rem 1rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        footer {
+            background: #006994;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #ff6b6b;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: #ffd700;
+        }
+        
+        .contact-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: #ff6b6b;
+            font-size: 1.2rem;
+        }
+        
+        .contact-methods {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .contact-method {
+            text-align: center;
+            padding: 1.5rem;
+            background: #f0f8ff;
+            border-radius: 10px;
+            margin: 1rem;
+            flex: 1;
+            min-width: 250px;
+            transition: transform 0.3s ease;
+        }
+        
+        .contact-method:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-method i {
+            font-size: 2.5rem;
+            color: #006994;
+            margin-bottom: 1rem;
+        }
+        
+        /* Popup Styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .popup-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        .popup-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            transform: translateY(-50px);
+            transition: transform 0.3s ease;
+        }
+        
+        .popup-overlay.active .popup-content {
+            transform: translateY(0);
+        }
+        
+        .close-popup {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+        
+        .close-popup:hover {
+            color: #ff6b6b;
+        }
+        
+        .product-interest {
+            background: #f0f8ff;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            color: #006994;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .popup-content {
+                padding: 1.5rem;
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">🐟</span>
+                Fishwaale
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#founder">Our Founder</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Fresh Fish Delivered to Your Doorstep</h1>
+            <p>We offer the freshest catch from local fishermen, delivered with care to maintain quality and flavor.</p>
+            <a href="#" class="btn contact-btn">Contact Us Now</a>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title" id="products">Our Fresh Catch</h2>
+        <div class="products">
+            <div class="product-card">
+                <div class="product-image">🐟</div>
+                <div class="product-info">
+                    <h3>Fresh Salmon</h3>
+                    <p>Wild-caught Atlantic salmon, rich in omega-3 fatty acids.</p>
+                    <p class="price">24.99 / kg</p>
+                    <a href="#" class="btn contact-btn" data-product="Fresh Salmon">Inquire About Salmon</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">🐠</div>
+                <div class="product-info">
+                    <h3>Tuna Steaks</h3>
+                    <p>Premium yellowfin tuna steaks, perfect for grilling.</p>
+                    <p class="price">29.99 / kg</p>
+                    <a href="#" class="btn contact-btn" data-product="Tuna Steaks">Inquire About Tuna</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">🦐</div>
+                <div class="product-info">
+                    <h3>Jumbo Shrimps</h3>
+                    <p>Large, succulent shrimps from clean waters.</p>
+                    <p class="price">19.99 / kg</p>
+                    <a href="#" class="btn contact-btn" data-product="Jumbo Shrimps">Inquire About Shrimps</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">🐡</div>
+                <div class="product-info">
+                    <h3>Pomfret</h3>
+                    <p>White pomfret, known for its delicate flavor and soft texture.</p>
+                    <p class="price">22.99 / kg</p>
+                    <a href="#" class="btn contact-btn" data-product="Pomfret">Inquire About Pomfret</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container about" id="about">
+        <h2 class="section-title">About Fishwaale</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Fishwaale is a venture of Aqua Blue Global Aquaculture Solutions Private Limited, founded with a simple mission: to bring the freshest seafood directly from the fishermen to your table. We work with local fishing communities to ensure sustainable practices and fair compensation.</p>
+                <p>Our team carefully inspects every catch to ensure it meets our high standards for quality and freshness. We use specialized packaging and quick delivery methods to preserve the taste and nutritional value of our products.</p>
+                <p>Whether you're a professional chef or a home cook, we're committed to providing you with the best seafood experience possible.</p>
+            </div>
+            <div class="about-image">🌊</div>
+        </div>
+    </section>
+
+    <section class="container founder-section" id="founder">
+        <h2 class="section-title" style="color: white;">Our Founder</h2>
+        <div class="founder-content">
+            <div class="founder-info">
+                <h3>Razaqul Islam</h3>
+                <h4>Founder and CEO of Fishwaale</h4>
+                <p>Razaqul Islam epitomizes the entrepreneurial spirit. A 2018 graduate in Instrumentation Engineering from Assam Engineering College, Razaqul always envisioned himself as a businessman.</p>
+                <p>To earn his father's trust, he cracked a job at the Merchant Navy. He convinced his father that he is capable of doing any job, but he is interested in entrepreneurship. This move won his father's trust and secured initial investment from his father to start Aqua Blue Global Aquaculture Solutions Private Limited, the parent company of Fishwaale.</p>
+                <div class="founder-quote">
+                    "We're not just selling fish; we're delivering the ocean's freshness to your doorstep with a commitment to quality and sustainability."
+                </div>
+            </div>
+            <div class="founder-image">
+                <i class="fas fa-user-tie"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="container contact" id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        
+        <div class="contact-methods">
+            <div class="contact-method">
+                <i class="fas fa-phone"></i>
+                <h3>Call Us</h3>
+                <p>+91 8403938247</p>
+                <p>+91 9435389437</p>
+                <p>Mon-Sat: 8am-6pm</p>
+            </div>
+            
+            <div class="contact-method">
+                <i class="fas fa-envelope"></i>
+                <h3>Email Us</h3>
+                <p>office.abgroupassam@gmail.com</p>
+                <p>office@aquabluegroup.in</p>
+            </div>
+            
+            <div class="contact-method">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Visit Us</h3>
+                <p>Aqua Blue Global Corporate office</p>
+                <p>Paliguri, Jagiroad, Morigaon (Assam)</p>
+                <p>PIN: 782410</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="#" class="btn contact-btn">Get In Touch</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Fishwaale</h3>
+                    <p>A venture of Aqua Blue Global Aquaculture Solutions Private Limited</p>
+                    <p>Bringing the ocean's finest to your plate</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#home" style="color: white;">Home</a></p>
+                    <p><a href="#products" style="color: white;">Products</a></p>
+                    <p><a href="#about" style="color: white;">About Us</a></p>
+                    <p><a href="#founder" style="color: white;">Our Founder</a></p>
+                    <p><a href="#contact" style="color: white;">Contact</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <p>&copy; 2023 Fishwaale. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Popup Contact Form -->
+    <div class="popup-overlay" id="contact-popup">
+        <div class="popup-content">
+            <span class="close-popup">&times;</span>
+            <h2 style="color: #006994; margin-bottom: 1.5rem; text-align: center;">Contact Fishwaale</h2>
+            
+            <div class="product-interest" id="interest-display">
+                General Inquiry
+            </div>
+            
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="popup-name">Your Name</label>
+                    <input type="text" id="popup-name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="popup-email">Your Email</label>
+                    <input type="email" id="popup-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="popup-phone">Your Phone</label>
+                    <input type="tel" id="popup-phone" placeholder="Enter your phone number">
+                </div>
+                <div class="form-group">
+                    <label for="popup-message">Your Message</label>
+                    <textarea id="popup-message" rows="4" placeholder="Type your message here" required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Simple JavaScript for smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if(this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Popup functionality
+        const popupOverlay = document.getElementById('contact-popup');
+        const interestDisplay = document.getElementById('interest-display');
+        const contactButtons = document.querySelectorAll('.contact-btn');
+        const closePopup = document.querySelector('.close-popup');
+        
+        // Open popup when any contact button is clicked
+        contactButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Set the product interest if available
+                const product = this.getAttribute('data-product');
+                if(product) {
+                    interestDisplay.textContent = 'Interested in: ' + product;
+                } else {
+                    interestDisplay.textContent = 'General Inquiry';
+                }
+                
+                // Show the popup
+                popupOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            });
+        });
+        
+        // Close popup when close button is clicked
+        closePopup.addEventListener('click', function() {
+            popupOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Enable scrolling
+        });
+        
+        // Close popup when clicking outside the content
+        popupOverlay.addEventListener('click', function(e) {
+            if(e.target === popupOverlay) {
+                popupOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto'; // Enable scrolling
+            }
+        });
+        
+        // Form submission simulation
+        const contactForm = document.querySelector('.popup-content .contact-form');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will contact you shortly.');
+            contactForm.reset();
+            popupOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Enable scrolling
+        });
+        
+        // Close popup with Escape key
+        document.addEventListener('keydown', function(e) {
+            if(e.key === 'Escape' && popupOverlay.classList.contains('active')) {
+                popupOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto'; // Enable scrolling
+            }
+        });
+    </script>
+</body>
+</html>
